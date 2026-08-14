@@ -1,4 +1,3 @@
-# git commit -m "added the finance module " -m "includes the Transaction class computing the expense/income instance"
 import datetime 
 import uuid
 

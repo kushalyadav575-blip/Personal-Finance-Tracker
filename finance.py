@@ -10,7 +10,7 @@ class InvalidTypeError(Exception):
 class Transaction:
 
 
-    def __init__(self, amount, typetransaction, category, description = "", date=None, id = None):
+    def __init__(self, amount, typetransaction, category, description = "", date="", id = None):
 
         if amount <= 0:
             raise  InvalidAmountError("amount cant be negative or zero")
@@ -20,7 +20,7 @@ class Transaction:
         else:
             raise InvalidTypeError("type can only be expense or income")
         
-        if date is None:
+        if date == "":
             self.date = datetime.datetime.today().isoformat()
         else:
             self.date = date

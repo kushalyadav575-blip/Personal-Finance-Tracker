@@ -1,7 +1,7 @@
-from storage import load_expenses,save_expenses
+from storage import load_transactions,save_transactions
 import finance
 
-expenses=load_expenses()
+expenses=load_transactions()
 def filter_by_id(expenses, id):
     return [item for item in expenses if item.id==id]
 
@@ -105,4 +105,4 @@ Enter your choice (1-10): """)
         break
     else:
         print("invalid input")
-    save_expenses(expenses)
+    save_transactions(expenses)

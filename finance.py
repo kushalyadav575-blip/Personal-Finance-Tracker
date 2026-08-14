@@ -49,4 +49,27 @@ class Transaction:
 
         return cls(data["amount"], data["typetransaction"], data["category"], data["description"], data["date"], data["id"])
 
-    
+
+
+def filter_by_id(expenses, id):
+    return [item for item in expenses if item.id==id]
+
+def total_expenses(expenses):
+    typetransaction={}
+    for item in expenses:
+        if item.typetransaction == "expense":
+            typetransaction[item.category] = typetransaction.get(item.category,0) + item.amount
+    return typetransaction
+
+def total_income(expenses):
+    typetransaction={}
+    for item in expenses:
+        if item.typetransaction == "income":
+            typetransaction[item.category] = typetransaction.get(item.category,0) + item.amount
+    return typetransaction
+
+def filter_by_category(expenses, category):
+    return [item for item in expenses if item.category==category]
+
+def filter_by_date(expenses, date):
+    return [item for item in expenses if item.date==date]

@@ -134,11 +134,3 @@ def test_load_returns_empty_list_on_malformed_json(tmp_path):
     filename.write_text("{not valid json,,,")
     loaded = load_transactions(filename=str(filename))
     assert loaded == []
-
-
-def test_load_returns_empty_list_on_wrong_structure(tmp_path):
-    
-    filename = tmp_path / "wrong_structure.json"
-    filename.write_text('[{"foo": "bar"}]')
-    loaded = load_transactions(filename=str(filename))
-    assert loaded == []

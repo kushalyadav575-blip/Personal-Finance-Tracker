@@ -2,28 +2,6 @@ from storage import load_transactions,save_transactions
 import finance
 
 expenses=load_transactions()
-def filter_by_id(expenses, id):
-    return [item for item in expenses if item.id==id]
-
-def total_expenses(expenses):
-    typetransaction={}
-    for item in expenses:
-        if item.typetransaction == "expense":
-            typetransaction[item.category] = typetransaction.get(item.category,0) + item.amount
-    return typetransaction
-
-def total_income(expenses):
-    typetransaction={}
-    for item in expenses:
-        if item.typetransaction == "income":
-            typetransaction[item.category] = typetransaction.get(item.category,0) + item.amount
-    return typetransaction
-
-def filter_by_category(expenses, category):
-    return [item for item in expenses if item.category==category]
-
-def filter_by_date(expenses, date):
-    return [item for item in expenses if item.date==date]
 
 while True:
     choice = input("""
@@ -68,15 +46,15 @@ Enter your choice (1-10): """)
 
     elif choice == "3":
         id = input("enter the id of the transaction : ")
-        print(filter_by_id(expenses, id))
+        print(finance.filter_by_id(expenses, id))
 
     elif choice == "4":
-        expense_total=total_expenses(expenses)
+        expense_total=finance.total_expenses(expenses)
         for x,y in expense_total.items():
             print(f"{x}:{y}")
 
     elif choice == "5":
-        income_total=total_income(expenses)
+        income_total=finance.total_income(expenses)
         for x,y in income_total.items():
             print(f"{x}:{y}")
 
@@ -91,11 +69,11 @@ Enter your choice (1-10): """)
 
     elif choice == "7":
         category=input("enter category: ")
-        print(filter_by_category(expenses,category))
+        print(finance.filter_by_category(expenses,category))
 
     elif choice == "8":
         date=input("enter date: ")
-        print(filter_by_date(expenses, date))
+        print(finance.filter_by_date(expenses, date))
 
     elif choice=="9":
         for item in expenses:

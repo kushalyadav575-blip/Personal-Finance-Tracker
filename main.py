@@ -1,10 +1,10 @@
-from storage import load_transactions,save_transactions
+from storage import load_transactions, save_transactions
 import finance
 
-expenses=load_transactions()
+expenses: list[finance.Transaction] = load_transactions()
 
 while True:
-    choice = input("""
+    choice: str = input("""
 === Transaction Manager ===
 1. Add a transaction
 2. Remove a transaction
@@ -19,26 +19,24 @@ while True:
 
 Enter your choice (1-10): """)
 
-
     if choice == "1":
         try:
-            amount = int(input("enter the amount of the transaction : "))
-            typetransaction = input("enter the type of transaction expense/income : ")
-            category = input("enter the category this itpm belongs to : ")
-            description = input("enter a description for this transaction : ")
-            date = input("enter date of transaction or leave empty if want todays date")
-            item_expense=finance.Transaction(amount, typetransaction, category, description, date)
+            amount: int = int(input("enter the amount of the transaction : "))
+            typetransaction: str = input("enter the type of transaction expense/income : ")
+            category: str = input("enter the category this itpm belongs to : ")
+            description: str = input("enter a description for this transaction : ")
+            date: str = input("enter date of transaction or leave empty if want todays date")
+            item_expense: finance.Transaction = finance.Transaction(amount, typetransaction, category, description, date)
             expenses.append(item_expense)
             print("expense succesfully added")
-        except (finance.InvalidAmountError,ValueError):
+        except (finance.InvalidAmountError, ValueError):
             print("invalid input")
-        
 
     elif choice == "2":
-        id = input("enter the id of the transaction")
+        id: str = input("enter the id of the transaction")
         for item in expenses:
             if item.id == id:
-                index = expenses.index(item)
+                index: int = expenses.index(item)
                 del expenses[index]
                 break
         else:
@@ -49,17 +47,17 @@ Enter your choice (1-10): """)
         print(finance.filter_by_id(expenses, id))
 
     elif choice == "4":
-        expense_total=finance.total_expenses(expenses)
-        for x,y in expense_total.items():
+        expense_total: dict[str, int] = finance.total_expenses(expenses)
+        for x, y in expense_total.items():
             print(f"{x}:{y}")
 
     elif choice == "5":
-        income_total=finance.total_income(expenses)
-        for x,y in income_total.items():
+        income_total: dict[str, int] = finance.total_income(expenses)
+        for x, y in income_total.items():
             print(f"{x}:{y}")
 
     elif choice == "6":
-        balance = 0
+        balance: int = 0
         for item in expenses:
             if item.typetransaction == "expense":
                 balance -= item.amount
@@ -68,14 +66,14 @@ Enter your choice (1-10): """)
         print(f"your balance is {balance}")
 
     elif choice == "7":
-        category=input("enter category: ")
-        print(finance.filter_by_category(expenses,category))
+        category = input("enter category: ")
+        print(finance.filter_by_category(expenses, category))
 
     elif choice == "8":
-        date=input("enter date: ")
+        date = input("enter date: ")
         print(finance.filter_by_date(expenses, date))
 
-    elif choice=="9":
+    elif choice == "9":
         for item in expenses:
             print(item)
     elif choice == "10":

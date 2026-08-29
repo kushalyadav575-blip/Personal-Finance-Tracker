@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime
 import uuid
+from zoneinfo import ZoneInfo  # <-- ADD THIS LINE
 
 
 class InvalidAmountError(Exception):
@@ -13,7 +14,6 @@ class InvalidTypeError(Exception):
 
 
 class Transaction:
-
     def __init__(
         self,
         amount: int,
@@ -33,7 +33,9 @@ class Transaction:
             raise InvalidTypeError("type can only be expense or income")
 
         if date == "":
-            self.date: str = datetime.datetime.today().isoformat()
+            self.date: str = datetime.datetime.now(
+                tz=ZoneInfo("Asia/Kolkata")
+            ).isoformat()
         else:
             self.date = date
 
@@ -83,7 +85,7 @@ def total_expenses(expenses: list[Transaction]) -> dict[str, int]:
 
     for item in expenses:
         if item.typetransaction == "expense":
-            totals[item.category] = totals.get(item.category, 0) + item.amount
+            totals[item.category]=totals.get(item.category, 0) + item.amount
 
     return totals
 
@@ -98,9 +100,7 @@ def total_income(expenses: list[Transaction]) -> dict[str, int]:
     return totals
 
 
-def filter_by_category(
-    expenses: list[Transaction], category: str
-) -> list[Transaction]:
+def filter_by_category(expenses: list[Transaction], category: str) -> list[Transaction]:
     return [item for item in expenses if item.category == category]
 
 

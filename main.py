@@ -1,5 +1,5 @@
-from storage import load_transactions, save_transactions
 import finance
+from storage import load_transactions, save_transactions
 
 expenses: list[finance.Transaction] = load_transactions()
 

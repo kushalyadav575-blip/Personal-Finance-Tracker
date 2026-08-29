@@ -1,8 +1,10 @@
 import datetime
 from pathlib import Path
+
 import pytest
-from finance import Transaction, InvalidAmountError, InvalidTypeError
-from storage import save_transactions, load_transactions
+from finance import InvalidAmountError, InvalidTypeError, Transaction
+from storage import load_transactions, save_transactions
+
 
 def test_valid_expense_creates_correctly() -> None:
     t = Transaction(100, "expense", "food", "lunch")
